@@ -1,2 +1,27 @@
-// TODO: Scaffolding synthesized for ticket-01
-export {};
+import React from 'react';
+import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts';
+import configPromise from '@payload-config';
+import '@payloadcms/next/css';
+
+const importMap = {};
+
+type Args = {
+  children: React.ReactNode;
+};
+
+const serverFunction = async function (args: any) {
+  'use server';
+  return handleServerFunctions({
+    ...args,
+    config: configPromise,
+    importMap,
+  });
+};
+
+const Layout = ({ children }: Args) => (
+  <RootLayout config={configPromise} importMap={importMap} serverFunction={serverFunction}>
+    {children}
+  </RootLayout>
+);
+
+export default Layout;

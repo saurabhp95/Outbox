@@ -1,2 +1,6 @@
-// TODO: Scaffolding synthesized for ticket-01
-export {};
+import { withPayload } from '@payloadcms/next/withPayload';
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+export default withPayload(nextConfig);
